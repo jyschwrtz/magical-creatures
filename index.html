@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff8ef">
+    <title>Magical Creature Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Magical Creature Creator home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Little Creature Lab</span>
+      </a>
+      <span class="header-note">A little magic, made by you</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR VERY OWN FANTASY FRIEND</p>
+        <h1 id="page-title">Make a magical creature!</h1>
+        <p>Pick a few things, give your friend a name, and let the magic happen.</p>
+      </section>
+
+      <div class="creator-layout">
+        <section class="editor panel" aria-labelledby="editor-title">
+          <div class="panel-heading">
+            <span class="step-number">1</span>
+            <div>
+              <h2 id="editor-title">Choose your creature</h2>
+              <p>There are no wrong choices!</p>
+            </div>
+          </div>
+
+          <fieldset class="choice-group">
+            <legend>Body shape</legend>
+            <div class="choice-row">
+              <button class="choice-button" type="button" data-choice="shape" data-value="round" aria-pressed="true">
+                <span class="choice-emoji" aria-hidden="true">🟣</span>
+                <span>Round</span>
+              </button>
+              <button class="choice-button" type="button" data-choice="shape" data-value="tall" aria-pressed="false">
+                <span class="choice-emoji" aria-hidden="true">🫛</span>
+                <span>Tall</span>
+              </button>
+              <button class="choice-button" type="button" data-choice="shape" data-value="puff" aria-pressed="false">
+                <span class="choice-emoji" aria-hidden="true">☁️</span>
+                <span>Fluffy</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Body color</legend>
+            <div class="color-row">
+              <button class="color-choice" type="button" data-choice="color" data-value="#9c7af2" data-color-name="Lavender" aria-label="Lavender" aria-pressed="true"><span></span></button>
+              <button class="color-choice" type="button" data-choice="color" data-value="#ff8e9e" data-color-name="Pink" aria-label="Pink" aria-pressed="false"><span></span></button>
+              <button class="color-choice" type="button" data-choice="color" data-value="#65c8b3" data-color-name="Mint" aria-label="Mint" aria-pressed="false"><span></span></button>
+              <button class="color-choice" type="button" data-choice="color" data-value="#ffc45c" data-color-name="Sunshine" aria-label="Sunshine" aria-pressed="false"><span></span></button>
+              <button class="color-choice" type="button" data-choice="color" data-value="#71a9f7" data-color-name="Sky blue" aria-label="Sky blue" aria-pressed="false"><span></span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Wings</legend>
+            <div class="choice-row">
+              <button class="choice-button" type="button" data-choice="wings" data-value="none" aria-pressed="false">
+                <span class="choice-emoji" aria-hidden="true">🌟</span>
+                <span>None</span>
+              </button>
+              <button class="choice-button" type="button" data-choice="wings" data-value="butterfly" aria-pressed="true">
+                <span class="choice-emoji" aria-hidden="true">🦋</span>
+                <span>Flutter</span>
+              </button>
+              <button class="choice-button" type="button" data-choice="wings" data-value="dragon" aria-pressed="false">
+                <span class="choice-emoji" aria-hidden="true">🐉</span>
+                <span>Dragon</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Eyes</legend>
+            <div class="choice-row choice-row-small">
+              <button class="choice-button" type="button" data-choice="eyes" data-value="bright" aria-pressed="true">
+                <span class="choice-emoji" aria-hidden="true">👀</span>
+                <span>Bright</span>
+              </button>
+              <button class="choice-button" type="button" data-choice="eyes" data-value="sleepy" aria-pressed="false">
+                <span class="choice-emoji" aria-hidden="true">😴</span>
+                <span>Sleepy</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="name-field">
+            <label for="creature-name">What should we call your creature?</label>
+            <input id="creature-name" name="creature-name" type="text" maxlength="24" placeholder="Type a magical name..." autocomplete="off">
+          </div>
+          <button id="save-creature" class="save-button" type="button">Save my creature <span aria-hidden="true">✦</span></button>
+          <p id="creator-message" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="preview panel" aria-labelledby="preview-title">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">TA-DA!</p>
+              <h2 id="preview-title">Your creature</h2>
+            </div>
+            <span class="magic-stamp" aria-hidden="true">✧</span>
+          </div>
+          <div class="creature-stage">
+            <span class="stage-sparkle sparkle-one" aria-hidden="true">✦</span>
+            <span class="stage-sparkle sparkle-two" aria-hidden="true">✧</span>
+            <span class="stage-sparkle sparkle-three" aria-hidden="true">✦</span>
+            <svg id="creature-art" class="creature-art" viewBox="0 0 360 360" role="img" aria-labelledby="creature-title creature-description">
+              <title id="creature-title">Your magical creature</title>
+              <desc id="creature-description">A round lavender creature with butterfly wings and bright eyes.</desc>
+              <g class="tail" aria-hidden="true">
+                <path d="M248 253 C286 268 285 297 309 291" fill="none" stroke="#594279" stroke-width="13" stroke-linecap="round"/>
+                <path d="M309 280 L314 290 L325 291 L317 299 L319 310 L309 304 L299 310 L301 299 L293 291 L304 290 Z" fill="#ffc45c" stroke="#594279" stroke-width="3" stroke-linejoin="round"/>
+              </g>
+              <g id="wings-art" class="wings wings-butterfly" aria-hidden="true">
+                <path class="wing-left" d="M119 196 C71 142 47 164 62 205 C71 229 99 233 123 217 C96 251 114 275 137 253 C153 237 147 214 135 202 Z"/>
+                <path class="wing-right" d="M241 196 C289 142 313 164 298 205 C289 229 261 233 237 217 C264 251 246 275 223 253 C207 237 213 214 225 202 Z"/>
+                <circle class="wing-dot wing-dot-left" cx="91" cy="199" r="10"/>
+                <circle class="wing-dot wing-dot-right" cx="269" cy="199" r="10"/>
+              </g>
+              <path class="ear ear-left" d="M119 145 C94 105 106 75 147 123 Z"/>
+              <path class="ear ear-right" d="M241 145 C266 105 254 75 213 123 Z"/>
+              <path id="body-shape" class="creature-body" d="M180 105 C245 105 273 151 267 216 C261 278 222 302 180 302 C138 302 99 278 93 216 C87 151 115 105 180 105 Z"/>
+              <ellipse class="belly" cx="180" cy="242" rx="43" ry="36"/>
+              <g id="horns-art" class="horns" aria-hidden="true">
+                <path d="M157 111 C145 91 151 75 165 65 C164 84 171 94 174 106 Z"/>
+                <path d="M203 111 C215 91 209 75 195 65 C196 84 189 94 186 106 Z"/>
+              </g>
+              <g id="bright-eyes" class="eyes eyes-bright" aria-hidden="true">
+                <ellipse cx="151" cy="190" rx="14" ry="18"/>
+                <ellipse cx="209" cy="190" rx="14" ry="18"/>
+                <circle class="eye-shine" cx="155" cy="184" r="4"/>
+                <circle class="eye-shine" cx="213" cy="184" r="4"/>
+              </g>
+              <g id="sleepy-eyes" class="eyes eyes-sleepy" aria-hidden="true">
+                <path d="M137 193 Q151 180 165 193" fill="none" stroke="#594279" stroke-width="7" stroke-linecap="round"/>
+                <path d="M195 193 Q209 180 223 193" fill="none" stroke="#594279" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <ellipse class="cheek cheek-left" cx="126" cy="220" rx="12" ry="7"/>
+              <ellipse class="cheek cheek-right" cx="234" cy="220" rx="12" ry="7"/>
+              <path class="nose" d="M175 218 Q180 213 185 218 Q183 224 180 224 Q177 224 175 218 Z"/>
+              <path class="smile" d="M168 230 Q180 242 192 230" fill="none" stroke="#594279" stroke-width="4" stroke-linecap="round"/>
+              <path class="body-shine" d="M124 170 Q131 143 154 137" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="creature-caption">
+            <span id="preview-name">Your new friend</span>
+            <span class="caption-star" aria-hidden="true">✦</span>
+          </div>
+          <p class="preview-hint">Try a new shape, color, or set of wings!</p>
+        </section>
+      </div>
+
+      <section class="collection panel" aria-labelledby="collection-title">
+        <div class="collection-heading">
+          <div class="panel-heading">
+            <span class="step-number step-number-pink">2</span>
+            <div>
+              <h2 id="collection-title">My creature collection</h2>
+              <p>Your saved friends stay right here in this browser.</p>
+            </div>
+          </div>
+          <span class="collection-count" id="collection-count">0 creatures</span>
+        </div>
+        <div id="creature-collection" class="collection-list">
+          <p class="empty-collection">Your collection is waiting for its first magical friend!</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>Made with imagination <span aria-hidden="true">♥</span></footer>
+  </body>
+</html>

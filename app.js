@@ -1,0 +1,230 @@
+const STORAGE_KEY = "magical-creature-collection-v1";
+
+const creature = {
+  shape: "round",
+  color: "#9c7af2",
+  colorName: "Lavender",
+  wings: "butterfly",
+  eyes: "bright",
+};
+
+const shapePaths = {
+  round: "M180 105 C245 105 273 151 267 216 C261 278 222 302 180 302 C138 302 99 278 93 216 C87 151 115 105 180 105 Z",
+  tall: "M180 83 C236 83 255 137 250 210 C246 274 219 306 180 306 C141 306 114 274 110 210 C105 137 124 83 180 83 Z",
+  puff: "M180 103 C197 103 209 113 215 127 C239 116 260 132 259 155 C281 167 280 195 264 209 C276 235 260 258 238 259 C230 287 203 295 182 282 C163 302 135 293 129 272 C103 275 88 254 98 232 C77 214 82 187 101 174 C94 149 111 129 135 133 C144 111 161 101 180 103 Z",
+};
+
+const wingPaths = {
+  butterfly: {
+    left: "M119 196 C71 142 47 164 62 205 C71 229 99 233 123 217 C96 251 114 275 137 253 C153 237 147 214 135 202 Z",
+    right: "M241 196 C289 142 313 164 298 205 C289 229 261 233 237 217 C264 251 246 275 223 253 C207 237 213 214 225 202 Z",
+  },
+  dragon: {
+    left: "M128 190 L55 144 L75 209 L52 227 L118 230 L137 211 Z",
+    right: "M232 190 L305 144 L285 209 L308 227 L242 230 L223 211 Z",
+  },
+};
+
+const bodyPath = document.querySelector("#body-shape");
+const wingGroup = document.querySelector("#wings-art");
+const brightEyes = document.querySelector("#bright-eyes");
+const sleepyEyes = document.querySelector("#sleepy-eyes");
+const nameInput = document.querySelector("#creature-name");
+const previewName = document.querySelector("#preview-name");
+const creatureTitle = document.querySelector("#creature-title");
+const creatureDescription = document.querySelector("#creature-description");
+const collectionElement = document.querySelector("#creature-collection");
+const collectionCount = document.querySelector("#collection-count");
+const message = document.querySelector("#creator-message");
+
+function updatePreview() {
+  bodyPath.setAttribute("d", shapePaths[creature.shape]);
+  document.documentElement.style.setProperty("--creature-color", creature.color);
+
+  wingGroup.classList.toggle("wings-none", creature.wings === "none");
+  wingGroup.classList.toggle("wings-butterfly", creature.wings === "butterfly");
+  wingGroup.classList.toggle("wings-dragon", creature.wings === "dragon");
+
+  if (creature.wings !== "none") {
+    document.querySelector(".wing-left").setAttribute("d", wingPaths[creature.wings].left);
+    document.querySelector(".wing-right").setAttribute("d", wingPaths[creature.wings].right);
+  }
+
+  brightEyes.style.display = creature.eyes === "bright" ? "" : "none";
+  sleepyEyes.style.display = creature.eyes === "sleepy" ? "" : "none";
+
+  const name = nameInput.value.trim() || "Your new friend";
+  previewName.textContent = name;
+  creatureTitle.textContent = name;
+  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`} and ${creature.eyes} eyes.`;
+}
+
+function updateChoices(choice, value) {
+  document.querySelectorAll(`[data-choice="${choice}"]`).forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.value === value));
+  });
+}
+
+function loadCollection() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) throw new Error("Saved creature collection is not a list.");
+
+    return parsed.filter((item) =>
+      item &&
+      typeof item.id === "string" &&
+      typeof item.name === "string" &&
+      Object.hasOwn(shapePaths, item.shape) &&
+      typeof item.color === "string" &&
+      typeof item.colorName === "string" &&
+      ["none", "butterfly", "dragon"].includes(item.wings) &&
+      ["bright", "sleepy"].includes(item.eyes)
+    );
+  } catch (error) {
+    message.textContent = "I couldn't read the saved creatures in this browser.";
+    console.error("Could not load saved creatures:", error);
+    return [];
+  }
+}
+
+let collection = loadCollection();
+
+function saveCollection() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(collection));
+    return true;
+  } catch (error) {
+    message.textContent = "This browser couldn't save your creature. Check its storage settings and try again.";
+    console.error("Could not save creature collection:", error);
+    return false;
+  }
+}
+
+function renderCollection() {
+  collectionElement.replaceChildren();
+  collectionCount.textContent = `${collection.length} ${collection.length === 1 ? "creature" : "creatures"}`;
+
+  if (collection.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "empty-collection";
+    empty.textContent = "Your collection is waiting for its first magical friend!";
+    collectionElement.append(empty);
+    return;
+  }
+
+  collection.forEach((savedCreature) => {
+    const card = document.createElement("article");
+    card.className = "creature-card";
+
+    const avatar = document.createElement("span");
+    avatar.className = "mini-creature";
+    avatar.style.backgroundColor = savedCreature.color;
+    avatar.setAttribute("aria-hidden", "true");
+
+    const details = document.createElement("div");
+    details.className = "creature-card-info";
+
+    const name = document.createElement("span");
+    name.className = "creature-card-name";
+    name.textContent = savedCreature.name;
+
+    const summary = document.createElement("span");
+    summary.className = "creature-card-details";
+    summary.textContent = `${capitalize(savedCreature.shape)} · ${savedCreature.colorName} · ${savedCreature.wings === "none" ? "No wings" : `${capitalize(savedCreature.wings)} wings`}`;
+    details.append(name, summary);
+
+    const loadButton = document.createElement("button");
+    loadButton.className = "collection-action";
+    loadButton.type = "button";
+    loadButton.textContent = "Edit";
+    loadButton.setAttribute("aria-label", `Edit ${savedCreature.name}`);
+    loadButton.addEventListener("click", () => loadCreature(savedCreature));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "collection-action collection-delete";
+    deleteButton.type = "button";
+    deleteButton.textContent = "Remove";
+    deleteButton.setAttribute("aria-label", `Remove ${savedCreature.name}`);
+    deleteButton.addEventListener("click", () => removeCreature(savedCreature.id));
+
+    card.append(avatar, details, loadButton, deleteButton);
+    collectionElement.append(card);
+  });
+}
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+function loadCreature(savedCreature) {
+  Object.assign(creature, savedCreature);
+  nameInput.value = savedCreature.name;
+  updateChoices("shape", creature.shape);
+  updateChoices("color", creature.color);
+  updateChoices("wings", creature.wings);
+  updateChoices("eyes", creature.eyes);
+  updatePreview();
+  message.textContent = `${savedCreature.name} is ready for more magic!`;
+}
+
+function removeCreature(id) {
+  const previousCollection = collection;
+  collection = collection.filter((item) => item.id !== id);
+  if (!saveCollection()) {
+    collection = previousCollection;
+    return;
+  }
+  message.textContent = "Creature removed from your collection.";
+  renderCollection();
+}
+
+document.querySelectorAll("[data-choice]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const { choice, value } = button.dataset;
+
+    if (choice === "color") {
+      creature.color = value;
+      creature.colorName = button.dataset.colorName;
+    } else {
+      creature[choice] = value;
+    }
+
+    updateChoices(choice, value);
+    updatePreview();
+    message.textContent = "";
+  });
+});
+
+nameInput.addEventListener("input", () => {
+  updatePreview();
+  message.textContent = "";
+});
+
+document.querySelector("#save-creature").addEventListener("click", () => {
+  const name = nameInput.value.trim();
+  if (!name) {
+    message.textContent = "Give your creature a name first!";
+    nameInput.focus();
+    return;
+  }
+
+  collection.unshift({
+    id: crypto.randomUUID(),
+    name,
+    ...creature,
+  });
+
+  if (!saveCollection()) {
+    collection.shift();
+    return;
+  }
+
+  renderCollection();
+  message.textContent = `${name} has been saved to your collection!`;
+});
+
+updatePreview();
+renderCollection();
