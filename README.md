@@ -4,7 +4,7 @@ A tiny, browser-only creature creator made with HTML, CSS, and vanilla JavaScrip
 
 ## Try it
 
-Open `index.html` in a browser. Choose a body shape, color, wings, and eyes; type a name; then select **Save my creature**. Saved creatures stay in that browser using `localStorage`, so they are not shared across browsers or devices.
+Open `index.html` in a browser. Choose a body shape and color, then mix and match wings, eyes, ears, magical type, horns, tail, hair, and mouth. Type a name and select **Save my creature**. Saved creatures stay in that browser using `localStorage`, so they are not shared across browsers or devices.
 
 ## How it works
 
@@ -12,7 +12,7 @@ Open `index.html` in a browser. Choose a body shape, color, wings, and eyes; typ
 - **CSS** (`styles.css`) makes the page colorful and responsive. The creature itself is an SVG drawing, so it stays crisp as the screen changes size.
 - **JavaScript** (`app.js`) listens for button clicks, updates the drawing, and saves the collection in browser storage.
 
-The creature's choices are kept together in the `creature` object in `app.js`. To add a body shape, add another path to `shapePaths` and another choice button in `index.html`. The browser stores only the choices and name—not an image—so the drawing can be recreated whenever the page opens.
+The creature's choices are kept together in the `creature` object in `app.js`. To add a body shape, add another path to `shapePaths` and another choice button in `index.html`. Most other features work the same way: a choice button updates the matching part of the SVG drawing. The browser stores only the choices and name—not an image—so the drawing can be recreated whenever the page opens.
 
 ## A note for grown-ups
 

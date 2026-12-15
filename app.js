@@ -1,12 +1,22 @@
 const STORAGE_KEY = "magical-creature-collection-v1";
 
-const creature = {
+const defaultCreature = {
   shape: "round",
   color: "#9c7af2",
   colorName: "Lavender",
   wings: "butterfly",
   eyes: "bright",
+  ears: "pointy",
+  magic: "sparkle",
+  horns: "double",
+  tail: "star",
+  hair: "tuft",
+  hairColor: "#594279",
+  hairColorName: "Plum",
+  mouth: "smile",
 };
+
+const creature = { ...defaultCreature };
 
 const shapePaths = {
   round: "M180 105 C245 105 273 151 267 216 C261 278 222 302 180 302 C138 302 99 278 93 216 C87 151 115 105 180 105 Z",
@@ -27,6 +37,12 @@ const wingPaths = {
 
 const bodyPath = document.querySelector("#body-shape");
 const wingGroup = document.querySelector("#wings-art");
+const earsGroup = document.querySelector("#ears-art");
+const magicGroup = document.querySelector("#magic-art");
+const hornsGroup = document.querySelector("#horns-art");
+const tailGroup = document.querySelector("#tail-art");
+const hairGroup = document.querySelector("#hair-art");
+const mouthGroup = document.querySelector("#mouth-art");
 const brightEyes = document.querySelector("#bright-eyes");
 const sleepyEyes = document.querySelector("#sleepy-eyes");
 const nameInput = document.querySelector("#creature-name");
@@ -40,10 +56,14 @@ const message = document.querySelector("#creator-message");
 function updatePreview() {
   bodyPath.setAttribute("d", shapePaths[creature.shape]);
   document.documentElement.style.setProperty("--creature-color", creature.color);
-
-  wingGroup.classList.toggle("wings-none", creature.wings === "none");
-  wingGroup.classList.toggle("wings-butterfly", creature.wings === "butterfly");
-  wingGroup.classList.toggle("wings-dragon", creature.wings === "dragon");
+  document.documentElement.style.setProperty("--hair-color", creature.hairColor);
+  setVariantClass(wingGroup, "wings", creature.wings);
+  setVariantClass(earsGroup, "ears", creature.ears);
+  setVariantClass(magicGroup, "magic", creature.magic);
+  setVariantClass(hornsGroup, "horns", creature.horns);
+  setVariantClass(tailGroup, "tail", creature.tail);
+  setVariantClass(hairGroup, "hair", creature.hair);
+  setVariantClass(mouthGroup, "mouth", creature.mouth);
 
   if (creature.wings !== "none") {
     document.querySelector(".wing-left").setAttribute("d", wingPaths[creature.wings].left);
@@ -54,9 +74,27 @@ function updatePreview() {
   sleepyEyes.style.display = creature.eyes === "sleepy" ? "" : "none";
 
   const name = nameInput.value.trim() || "Your new friend";
+  const hornDescription = {
+    none: "no horns",
+    single: "one horn",
+    double: "two horns",
+  }[creature.horns];
+  const mouthDescription = {
+    smile: "a smile",
+    fangs: "fangs",
+    tongue: "a tongue-out mouth",
+  }[creature.mouth];
+  const tailDescription = creature.tail === "none" ? "no tail" : `a ${creature.tail} tail`;
   previewName.textContent = name;
   creatureTitle.textContent = name;
-  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`} and ${creature.eyes} eyes.`;
+  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${creature.eyes} eyes, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailDescription}, ${creature.hair} ${creature.hairColorName.toLowerCase()} hair, and ${mouthDescription}.`;
+}
+
+function setVariantClass(element, prefix, value) {
+  [...element.classList].filter((className) => className.startsWith(`${prefix}-`)).forEach((className) => {
+    element.classList.remove(className);
+  });
+  element.classList.add(`${prefix}-${value}`);
 }
 
 function updateChoices(choice, value) {
@@ -81,8 +119,16 @@ function loadCollection() {
       typeof item.color === "string" &&
       typeof item.colorName === "string" &&
       ["none", "butterfly", "dragon"].includes(item.wings) &&
-      ["bright", "sleepy"].includes(item.eyes)
-    );
+      ["bright", "sleepy"].includes(item.eyes) &&
+      (item.ears === undefined || ["pointy", "round", "floppy"].includes(item.ears)) &&
+      (item.magic === undefined || ["sparkle", "fire", "water"].includes(item.magic)) &&
+      (item.horns === undefined || ["none", "single", "double"].includes(item.horns)) &&
+      (item.tail === undefined || ["none", "star", "fluffy"].includes(item.tail)) &&
+      (item.hair === undefined || ["tuft", "curls", "mohawk"].includes(item.hair)) &&
+      (item.hairColor === undefined || /^#[0-9a-f]{6}$/i.test(item.hairColor)) &&
+      (item.hairColorName === undefined || typeof item.hairColorName === "string") &&
+      (item.mouth === undefined || ["smile", "fangs", "tongue"].includes(item.mouth))
+    ).map((item) => ({ ...defaultCreature, ...item }));
   } catch (error) {
     message.textContent = "I couldn't read the saved creatures in this browser.";
     console.error("Could not load saved creatures:", error);
@@ -133,7 +179,7 @@ function renderCollection() {
 
     const summary = document.createElement("span");
     summary.className = "creature-card-details";
-    summary.textContent = `${capitalize(savedCreature.shape)} · ${savedCreature.colorName} · ${savedCreature.wings === "none" ? "No wings" : `${capitalize(savedCreature.wings)} wings`}`;
+    summary.textContent = `${capitalize(savedCreature.shape)} · ${savedCreature.colorName} · ${capitalize(savedCreature.magic)} magic · ${savedCreature.hairColorName} hair`;
     details.append(name, summary);
 
     const loadButton = document.createElement("button");
@@ -166,6 +212,13 @@ function loadCreature(savedCreature) {
   updateChoices("color", creature.color);
   updateChoices("wings", creature.wings);
   updateChoices("eyes", creature.eyes);
+  updateChoices("ears", creature.ears);
+  updateChoices("magic", creature.magic);
+  updateChoices("horns", creature.horns);
+  updateChoices("tail", creature.tail);
+  updateChoices("hair", creature.hair);
+  updateChoices("hairColor", creature.hairColor);
+  updateChoices("mouth", creature.mouth);
   updatePreview();
   message.textContent = `${savedCreature.name} is ready for more magic!`;
 }
@@ -188,6 +241,9 @@ document.querySelectorAll("[data-choice]").forEach((button) => {
     if (choice === "color") {
       creature.color = value;
       creature.colorName = button.dataset.colorName;
+    } else if (choice === "hairColor") {
+      creature.hairColor = value;
+      creature.hairColorName = button.dataset.colorName;
     } else {
       creature[choice] = value;
     }

@@ -404,6 +404,46 @@ h1 {
   stroke-linejoin: round;
 }
 
+.ear-set,
+.magic-set,
+.tail-end,
+#hair-tuft,
+#hair-curls,
+#hair-mohawk,
+#mouth-smile,
+#mouth-fangs,
+#mouth-tongue,
+.horn-single,
+.horn-double {
+  display: none;
+}
+
+.ears-pointy .ear-pointy,
+.ears-round .ear-round,
+.ears-floppy .ear-floppy,
+.magic-sparkle #magic-sparkle,
+.magic-fire #magic-fire,
+.magic-water #magic-water,
+.tail-star #tail-star,
+.tail-fluffy #tail-fluffy,
+.hair-tuft #hair-tuft,
+.hair-curls #hair-curls,
+.hair-mohawk #hair-mohawk,
+.mouth-smile #mouth-smile,
+.mouth-fangs #mouth-fangs,
+.mouth-tongue #mouth-tongue,
+.horns-single .horn-single,
+.horns-double .horn-double {
+  display: inline;
+}
+
+.ear-inner {
+  fill: #f39aba;
+  stroke: #594279;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
 .wing-left,
 .wing-right {
   fill: #f39aba;
@@ -431,8 +471,50 @@ h1 {
   display: none;
 }
 
+.horns-none,
+.tail-none {
+  display: none;
+}
+
 .horns path {
   fill: #ffcf65;
+  stroke: #594279;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.tail-stem {
+  fill: none;
+  stroke: #594279;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.tail-end {
+  fill: #ffc45c;
+  stroke: #594279;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.magic-art {
+  fill: #e6b246;
+  stroke: #e6b246;
+  stroke-width: 2;
+}
+
+.magic-fire {
+  fill: #ff9a57;
+  stroke: #ee7950;
+}
+
+.magic-water {
+  fill: #74aef4;
+  stroke: #6296dc;
+}
+
+.hair-shape {
+  fill: var(--hair-color);
   stroke: #594279;
   stroke-width: 4;
   stroke-linejoin: round;
@@ -449,6 +531,21 @@ h1 {
   stroke: none;
 }
 
+.eyes-sleepy ellipse {
+  fill: #fff;
+}
+
+.sleepy-pupil {
+  fill: #594279;
+}
+
+.eyelid {
+  fill: none;
+  stroke: #594279;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
 .eyes-sleepy {
   display: none;
 }
@@ -460,6 +557,33 @@ h1 {
 
 .nose {
   fill: #594279;
+}
+
+.mouth-line {
+  fill: none;
+  stroke: #594279;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.fang {
+  fill: #fff;
+  stroke: #594279;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.tongue {
+  fill: #ff819b;
+  stroke: #594279;
+  stroke-width: 2;
+}
+
+.tongue-line {
+  fill: none;
+  stroke: #b94e70;
+  stroke-width: 1.5;
+  stroke-linecap: round;
 }
 
 .creature-caption {
