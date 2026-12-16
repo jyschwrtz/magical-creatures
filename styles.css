@@ -408,6 +408,48 @@ h1 {
   display: inline;
 }
 
+.arms-two #arms-two,
+.arms-four #arms-four {
+  display: inline;
+}
+
+.arms-two #arms-four,
+.arms-four #arms-two {
+  display: none;
+}
+
+#arms-two,
+#arms-four {
+  display: none;
+}
+
+.creature-arm-outline,
+.creature-hand-outline {
+  fill: none;
+  stroke: #594279;
+  stroke-width: 17;
+  stroke-linecap: round;
+}
+
+.creature-arm,
+.creature-hand {
+  fill: none;
+  stroke: var(--creature-color);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.creature-hand-outline {
+  fill: #594279;
+  stroke: none;
+}
+
+.creature-hand {
+  fill: var(--creature-color);
+  stroke: #594279;
+  stroke-width: 2;
+}
+
 .creature-leg-outline,
 .creature-foot-outline {
   fill: none;
@@ -430,6 +472,18 @@ h1 {
 
 .creature-foot {
   stroke-width: 8;
+}
+
+.extra-eyes {
+  display: none;
+}
+
+.eye-count-four .extra-eyes {
+  display: inline;
+}
+
+.eye-count-four .main-eyes {
+  transform: translate(180px, 0) scale(.8 1) translate(-180px, 0);
 }
 
 .belly {
@@ -536,6 +590,20 @@ h1 {
   stroke: #594279;
   stroke-width: 3;
   stroke-linejoin: round;
+}
+
+.extra-tail-stem,
+.extra-tail {
+  display: none;
+}
+
+.tails-two .extra-tail-stem {
+  display: inline;
+}
+
+.tails-two.tail-star #tail-star-extra,
+.tails-two.tail-fluffy #tail-fluffy-extra {
+  display: inline;
 }
 
 .magic-art {

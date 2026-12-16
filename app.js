@@ -10,7 +10,10 @@ const defaultCreature = {
   magic: "sparkle",
   horns: "double",
   legs: "two",
+  arms: "two",
+  eyeCount: "two",
   tail: "star",
+  tailCount: "one",
   hair: "tuft",
   hairColor: "#594279",
   hairColorName: "Plum",
@@ -38,7 +41,9 @@ const wingPaths = {
 
 const bodyPath = document.querySelector("#body-shape");
 const legsGroup = document.querySelector("#legs-art");
+const armsGroup = document.querySelector("#arms-art");
 const wingGroup = document.querySelector("#wings-art");
+const eyesArt = document.querySelector("#eyes-art");
 const earsGroup = document.querySelector("#ears-art");
 const magicGroup = document.querySelector("#magic-art");
 const hornsGroup = document.querySelector("#horns-art");
@@ -60,6 +65,9 @@ function updatePreview() {
   bodyPath.setAttribute("d", shapePaths[creature.shape]);
   setVariantClass(bodyPath, "body", creature.shape);
   setVariantClass(legsGroup, "legs", creature.legs);
+  setVariantClass(armsGroup, "arms", creature.arms);
+  setVariantClass(eyesArt, "eye-count", creature.eyeCount);
+  setVariantClass(tailGroup, "tails", creature.tailCount);
   document.documentElement.style.setProperty("--creature-color", creature.color);
   document.documentElement.style.setProperty("--hair-color", creature.hairColor);
   setVariantClass(wingGroup, "wings", creature.wings);
@@ -90,12 +98,14 @@ function updatePreview() {
     fangs: "fangs",
     tongue: "a tongue-out mouth",
   }[creature.mouth];
-  const tailDescription = creature.tail === "none" ? "no tail" : `a ${creature.tail} tail`;
   const legDescription = creature.legs === "four" ? "four legs" : "two legs";
+  const armDescription = creature.arms === "four" ? "four arms" : "two arms";
+  const eyeCountDescription = `${creature.eyeCount === "four" ? "four" : "two"} ${creature.eyes} eyes`;
+  const tailCountDescription = creature.tail === "none" ? "no tail" : `${creature.tailCount === "two" ? "two" : "one"} ${creature.tail} tail${creature.tailCount === "two" ? "s" : ""}`;
   previewName.textContent = name;
   creatureTitle.textContent = name;
   const hairDescription = creature.hair === "none" ? "no hair" : `${creature.hair} ${creature.hairColorName.toLowerCase()} hair`;
-  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${legDescription}, ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${creature.eyes} eyes, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailDescription}, ${hairDescription}, and ${mouthDescription}.`;
+  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${legDescription}, ${armDescription}, ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${eyeCountDescription}, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailCountDescription}, ${hairDescription}, and ${mouthDescription}.`;
 }
 
 function setVariantClass(element, prefix, value) {
@@ -132,7 +142,10 @@ function loadCollection() {
       (item.magic === undefined || ["sparkle", "fire", "water"].includes(item.magic)) &&
       (item.horns === undefined || ["none", "single", "double"].includes(item.horns)) &&
       (item.legs === undefined || ["two", "four"].includes(item.legs)) &&
+      (item.arms === undefined || ["two", "four"].includes(item.arms)) &&
+      (item.eyeCount === undefined || ["two", "four"].includes(item.eyeCount)) &&
       (item.tail === undefined || ["none", "star", "fluffy"].includes(item.tail)) &&
+      (item.tailCount === undefined || ["one", "two"].includes(item.tailCount)) &&
       (item.hair === undefined || ["none", "tuft", "curls", "mohawk"].includes(item.hair)) &&
       (item.hairColor === undefined || /^#[0-9a-f]{6}$/i.test(item.hairColor)) &&
       (item.hairColorName === undefined || typeof item.hairColorName === "string") &&
@@ -226,7 +239,10 @@ function loadCreature(savedCreature) {
   updateChoices("magic", creature.magic);
   updateChoices("horns", creature.horns);
   updateChoices("legs", creature.legs);
+  updateChoices("arms", creature.arms);
+  updateChoices("eyeCount", creature.eyeCount);
   updateChoices("tail", creature.tail);
+  updateChoices("tailCount", creature.tailCount);
   updateChoices("hair", creature.hair);
   updateChoices("hairColor", creature.hairColor);
   updateChoices("mouth", creature.mouth);

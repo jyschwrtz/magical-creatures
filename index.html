@@ -100,6 +100,14 @@
           </fieldset>
 
           <fieldset class="choice-group">
+            <legend>Number of eyes</legend>
+            <div class="choice-row choice-row-small">
+              <button class="choice-button" type="button" data-choice="eyeCount" data-value="two" aria-pressed="true"><span>Two</span></button>
+              <button class="choice-button" type="button" data-choice="eyeCount" data-value="four" aria-pressed="false"><span>Four</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
             <legend>Ears</legend>
             <div class="choice-row">
               <button class="choice-button" type="button" data-choice="ears" data-value="pointy" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">🧝</span><span>Pointy</span></button>
@@ -127,6 +135,14 @@
           </fieldset>
 
           <fieldset class="choice-group">
+            <legend>Arms</legend>
+            <div class="choice-row choice-row-small">
+              <button class="choice-button" type="button" data-choice="arms" data-value="two" aria-pressed="true"><span>Two</span></button>
+              <button class="choice-button" type="button" data-choice="arms" data-value="four" aria-pressed="false"><span>Four</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
             <legend>Legs</legend>
             <div class="choice-row choice-row-small">
               <button class="choice-button" type="button" data-choice="legs" data-value="two" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">🦵</span><span>Two</span></button>
@@ -140,6 +156,14 @@
               <button class="choice-button" type="button" data-choice="tail" data-value="none" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🌟</span><span>None</span></button>
               <button class="choice-button" type="button" data-choice="tail" data-value="star" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">⭐</span><span>Star</span></button>
               <button class="choice-button" type="button" data-choice="tail" data-value="fluffy" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">☁️</span><span>Fluffy</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Number of tails</legend>
+            <div class="choice-row choice-row-small">
+              <button class="choice-button" type="button" data-choice="tailCount" data-value="one" aria-pressed="true"><span>One</span></button>
+              <button class="choice-button" type="button" data-choice="tailCount" data-value="two" aria-pressed="false"><span>Two</span></button>
             </div>
           </fieldset>
 
@@ -196,10 +220,13 @@
             <svg id="creature-art" class="creature-art" viewBox="0 0 360 360" role="img" aria-labelledby="creature-title creature-description">
               <title id="creature-title">Your magical creature</title>
               <desc id="creature-description">A round lavender creature with butterfly wings and bright eyes.</desc>
-              <g id="tail-art" class="tail-art tail-star" aria-hidden="true">
+              <g id="tail-art" class="tail-art tail-star tails-one" aria-hidden="true">
                 <path class="tail-stem" d="M248 253 C286 268 285 297 309 291"/>
                 <path id="tail-star" class="tail-end" d="M309 280 L314 290 L325 291 L317 299 L319 310 L309 304 L299 310 L301 299 L293 291 L304 290 Z"/>
                 <path id="tail-fluffy" class="tail-end" d="M295 293 C287 283 298 275 306 282 C309 270 325 274 324 286 C337 287 338 302 325 305 C321 317 307 315 304 307 C293 309 288 299 295 293 Z"/>
+                <path class="tail-stem extra-tail-stem" d="M118 256 C82 267 78 296 53 294"/>
+                <path id="tail-star-extra" class="tail-end extra-tail" d="M53 280 L58 289 L68 290 L61 297 L63 307 L53 302 L44 307 L46 297 L38 290 L49 289 Z"/>
+                <path id="tail-fluffy-extra" class="tail-end extra-tail" d="M39 292 C32 283 42 276 49 282 C52 272 66 275 65 286 C77 287 78 300 66 303 C63 314 51 313 48 306 C38 308 33 299 39 292 Z"/>
               </g>
               <g id="magic-art" class="magic-art magic-sparkle" aria-hidden="true">
                 <g id="magic-sparkle" class="magic-set">
@@ -223,6 +250,28 @@
                 <path class="wing-right" d="M241 196 C289 142 313 164 298 205 C289 229 261 233 237 217 C264 251 246 275 223 253 C207 237 213 214 225 202 Z"/>
                 <circle class="wing-dot wing-dot-left" cx="91" cy="199" r="10"/>
                 <circle class="wing-dot wing-dot-right" cx="269" cy="199" r="10"/>
+              </g>
+              <g id="arms-art" class="arms-art arms-two" aria-hidden="true">
+                <g id="arms-two">
+                  <path class="creature-arm-outline" d="M137 238 C121 246 111 260 99 274 M223 238 C239 246 249 260 261 274"/>
+                  <path class="creature-arm" d="M137 238 C121 246 111 260 99 274 M223 238 C239 246 249 260 261 274"/>
+                  <circle class="creature-hand-outline" cx="98" cy="275" r="8"/>
+                  <circle class="creature-hand" cx="98" cy="275" r="5"/>
+                  <circle class="creature-hand-outline" cx="262" cy="275" r="8"/>
+                  <circle class="creature-hand" cx="262" cy="275" r="5"/>
+                </g>
+                <g id="arms-four">
+                  <path class="creature-arm-outline" d="M137 238 C121 246 111 260 99 274 M223 238 C239 246 249 260 261 274 M128 262 C111 268 103 282 96 295 M232 262 C249 268 257 282 264 295"/>
+                  <path class="creature-arm" d="M137 238 C121 246 111 260 99 274 M223 238 C239 246 249 260 261 274 M128 262 C111 268 103 282 96 295 M232 262 C249 268 257 282 264 295"/>
+                  <circle class="creature-hand-outline" cx="98" cy="275" r="8"/>
+                  <circle class="creature-hand" cx="98" cy="275" r="5"/>
+                  <circle class="creature-hand-outline" cx="262" cy="275" r="8"/>
+                  <circle class="creature-hand" cx="262" cy="275" r="5"/>
+                  <circle class="creature-hand-outline" cx="95" cy="296" r="8"/>
+                  <circle class="creature-hand" cx="95" cy="296" r="5"/>
+                  <circle class="creature-hand-outline" cx="265" cy="296" r="8"/>
+                  <circle class="creature-hand" cx="265" cy="296" r="5"/>
+                </g>
               </g>
               <g id="legs-art" class="legs-art legs-two" aria-hidden="true">
                 <g id="legs-two">
@@ -280,23 +329,49 @@
                   <path class="horn" d="M203 111 C215 91 209 75 195 65 C196 84 189 94 186 106 Z"/>
                 </g>
               </g>
-              <g id="bright-eyes" class="eyes eyes-bright" aria-hidden="true">
+              <g id="eyes-art" class="eye-count-two" aria-hidden="true">
+              <g id="bright-eyes" class="eyes eyes-bright">
+                <g class="main-eyes">
                 <ellipse cx="151" cy="190" rx="14" ry="18"/>
                 <ellipse cx="209" cy="190" rx="14" ry="18"/>
                 <circle class="eye-shine" cx="155" cy="184" r="4"/>
                 <circle class="eye-shine" cx="213" cy="184" r="4"/>
+                </g>
+                <g class="extra-eyes">
+                  <ellipse cx="127" cy="190" rx="11" ry="15"/>
+                  <ellipse cx="233" cy="190" rx="11" ry="15"/>
+                  <circle class="eye-shine" cx="130" cy="185" r="3"/>
+                  <circle class="eye-shine" cx="236" cy="185" r="3"/>
+                </g>
               </g>
-              <g id="sleepy-eyes" class="eyes eyes-sleepy" aria-hidden="true">
+              <g id="sleepy-eyes" class="eyes eyes-sleepy">
+                <g class="main-eyes">
                 <ellipse cx="151" cy="190" rx="14" ry="18"/>
                 <ellipse cx="209" cy="190" rx="14" ry="18"/>
                 <path class="sleepy-pupil" d="M140 193 Q151 185 162 193 Q151 199 140 193 Z"/>
                 <path class="sleepy-pupil" d="M198 193 Q209 185 220 193 Q209 199 198 193 Z"/>
                 <path class="eyelid" d="M137 188 Q151 176 165 188"/>
                 <path class="eyelid" d="M195 188 Q209 176 223 188"/>
+                </g>
+                <g class="extra-eyes">
+                  <ellipse cx="127" cy="190" rx="11" ry="15"/>
+                  <ellipse cx="233" cy="190" rx="11" ry="15"/>
+                  <path class="sleepy-pupil" d="M118 193 Q127 185 136 193 Q127 199 118 193 Z"/>
+                  <path class="sleepy-pupil" d="M224 193 Q233 185 242 193 Q233 199 224 193 Z"/>
+                  <path class="eyelid" d="M116 188 Q127 178 138 188"/>
+                  <path class="eyelid" d="M222 188 Q233 178 244 188"/>
+                </g>
               </g>
-              <g id="closed-eyes" class="eyes eyes-closed" aria-hidden="true">
+              <g id="closed-eyes" class="eyes eyes-closed">
+                <g class="main-eyes">
                 <path class="eyelid" d="M137 190 Q151 180 165 190"/>
                 <path class="eyelid" d="M195 190 Q209 180 223 190"/>
+                </g>
+                <g class="extra-eyes">
+                  <path class="eyelid" d="M116 190 Q127 180 138 190"/>
+                  <path class="eyelid" d="M222 190 Q233 180 244 190"/>
+                </g>
+              </g>
               </g>
               <ellipse class="cheek cheek-left" cx="126" cy="220" rx="12" ry="7"/>
               <ellipse class="cheek cheek-right" cx="234" cy="220" rx="12" ry="7"/>
