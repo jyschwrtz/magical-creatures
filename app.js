@@ -9,6 +9,7 @@ const defaultCreature = {
   ears: "pointy",
   magic: "sparkle",
   horns: "double",
+  legs: "two",
   tail: "star",
   hair: "tuft",
   hairColor: "#594279",
@@ -58,7 +59,7 @@ const message = document.querySelector("#creator-message");
 function updatePreview() {
   bodyPath.setAttribute("d", shapePaths[creature.shape]);
   setVariantClass(bodyPath, "body", creature.shape);
-  legsGroup.style.display = creature.shape === "tall" ? "inline" : "none";
+  setVariantClass(legsGroup, "legs", creature.legs);
   document.documentElement.style.setProperty("--creature-color", creature.color);
   document.documentElement.style.setProperty("--hair-color", creature.hairColor);
   setVariantClass(wingGroup, "wings", creature.wings);
@@ -90,10 +91,11 @@ function updatePreview() {
     tongue: "a tongue-out mouth",
   }[creature.mouth];
   const tailDescription = creature.tail === "none" ? "no tail" : `a ${creature.tail} tail`;
+  const legDescription = creature.legs === "four" ? "four legs" : "two legs";
   previewName.textContent = name;
   creatureTitle.textContent = name;
   const hairDescription = creature.hair === "none" ? "no hair" : `${creature.hair} ${creature.hairColorName.toLowerCase()} hair`;
-  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${creature.eyes} eyes, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailDescription}, ${hairDescription}, and ${mouthDescription}.`;
+  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${legDescription}, ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${creature.eyes} eyes, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailDescription}, ${hairDescription}, and ${mouthDescription}.`;
 }
 
 function setVariantClass(element, prefix, value) {
@@ -129,6 +131,7 @@ function loadCollection() {
       (item.ears === undefined || ["pointy", "round", "floppy"].includes(item.ears)) &&
       (item.magic === undefined || ["sparkle", "fire", "water"].includes(item.magic)) &&
       (item.horns === undefined || ["none", "single", "double"].includes(item.horns)) &&
+      (item.legs === undefined || ["two", "four"].includes(item.legs)) &&
       (item.tail === undefined || ["none", "star", "fluffy"].includes(item.tail)) &&
       (item.hair === undefined || ["none", "tuft", "curls", "mohawk"].includes(item.hair)) &&
       (item.hairColor === undefined || /^#[0-9a-f]{6}$/i.test(item.hairColor)) &&
@@ -222,6 +225,7 @@ function loadCreature(savedCreature) {
   updateChoices("ears", creature.ears);
   updateChoices("magic", creature.magic);
   updateChoices("horns", creature.horns);
+  updateChoices("legs", creature.legs);
   updateChoices("tail", creature.tail);
   updateChoices("hair", creature.hair);
   updateChoices("hairColor", creature.hairColor);

@@ -385,7 +385,8 @@ h1 {
   animation: creature-float 3s ease-in-out infinite;
 }
 
-.creature-body {
+.creature-body,
+.creature-torso {
   fill: var(--creature-color);
   stroke: #594279;
   stroke-width: 5;
@@ -393,16 +394,42 @@ h1 {
   transition: d .25s ease, fill .2s ease;
 }
 
-#legs-art {
+.creature-torso {
+  stroke-width: 4;
+}
+
+#legs-two,
+#legs-four {
   display: none;
+}
+
+.legs-two #legs-two,
+.legs-four #legs-four {
+  display: inline;
+}
+
+.creature-leg-outline,
+.creature-foot-outline {
+  fill: none;
+  stroke: #594279;
+  stroke-width: 19;
+  stroke-linecap: round;
 }
 
 .creature-leg,
 .creature-foot {
   fill: none;
-  stroke: #594279;
-  stroke-width: 13;
+  stroke: var(--creature-color);
+  stroke-width: 12;
   stroke-linecap: round;
+}
+
+.creature-foot-outline {
+  stroke-width: 15;
+}
+
+.creature-foot {
+  stroke-width: 8;
 }
 
 .belly {

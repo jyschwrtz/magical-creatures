@@ -127,6 +127,14 @@
           </fieldset>
 
           <fieldset class="choice-group">
+            <legend>Legs</legend>
+            <div class="choice-row choice-row-small">
+              <button class="choice-button" type="button" data-choice="legs" data-value="two" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">🦵</span><span>Two</span></button>
+              <button class="choice-button" type="button" data-choice="legs" data-value="four" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🐾</span><span>Four</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
             <legend>Tail</legend>
             <div class="choice-row">
               <button class="choice-button" type="button" data-choice="tail" data-value="none" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🌟</span><span>None</span></button>
@@ -216,6 +224,22 @@
                 <circle class="wing-dot wing-dot-left" cx="91" cy="199" r="10"/>
                 <circle class="wing-dot wing-dot-right" cx="269" cy="199" r="10"/>
               </g>
+              <g id="legs-art" class="legs-art legs-two" aria-hidden="true">
+                <g id="legs-two">
+                  <path class="creature-leg-outline" d="M151 279 C149 295 149 311 148 326 M209 279 C211 295 211 311 212 326"/>
+                  <path class="creature-leg" d="M151 279 C149 295 149 311 148 326 M209 279 C211 295 211 311 212 326"/>
+                  <path class="creature-foot-outline" d="M148 327 Q141 327 137 334 M212 327 Q219 327 223 334"/>
+                  <path class="creature-foot" d="M148 327 Q141 327 137 334 M212 327 Q219 327 223 334"/>
+                </g>
+                <g id="legs-four">
+                  <path class="creature-leg-outline" d="M126 273 C124 293 124 311 126 326 M160 278 C159 296 159 312 160 326 M200 278 C201 296 201 312 200 326 M234 273 C236 293 236 311 234 326"/>
+                  <path class="creature-leg" d="M126 273 C124 293 124 311 126 326 M160 278 C159 296 159 312 160 326 M200 278 C201 296 201 312 200 326 M234 273 C236 293 236 311 234 326"/>
+                  <path class="creature-foot-outline" d="M126 327 Q119 327 115 334 M160 327 Q153 327 149 334 M200 327 Q207 327 211 334 M234 327 Q241 327 245 334"/>
+                  <path class="creature-foot" d="M126 327 Q119 327 115 334 M160 327 Q153 327 149 334 M200 327 Q207 327 211 334 M234 327 Q241 327 245 334"/>
+                </g>
+              </g>
+              <path class="creature-torso" d="M151 209 C142 224 128 231 124 250 C116 278 123 299 143 309 C163 320 197 320 217 309 C237 299 244 278 236 250 C232 231 218 224 209 209 C193 218 167 218 151 209 Z"/>
+              <g id="head-art" transform="translate(25 -5) scale(.86)">
               <g id="ears-art" class="ears ears-pointy" aria-hidden="true">
                 <g class="ear-set ear-pointy">
                   <path class="ear ear-left" d="M119 145 C94 105 106 75 147 123 Z"/>
@@ -236,14 +260,7 @@
                   <path class="ear-inner" d="M243 160 C266 168 266 190 259 194 Q247 187 235 162 Z"/>
                 </g>
               </g>
-              <g id="legs-art" aria-hidden="true">
-                <path class="creature-leg" d="M151 292 L148 326"/>
-                <path class="creature-leg" d="M209 292 L212 326"/>
-                <path class="creature-foot" d="M137 329 Q148 323 159 329"/>
-                <path class="creature-foot" d="M201 329 Q212 323 223 329"/>
-              </g>
               <path id="body-shape" class="creature-body" d="M180 105 C245 105 273 151 267 216 C261 278 222 302 180 302 C138 302 99 278 93 216 C87 151 115 105 180 105 Z"/>
-              <ellipse class="belly" cx="180" cy="242" rx="43" ry="36"/>
               <g id="hair-art" class="hair-art hair-tuft" aria-hidden="true">
                 <path id="hair-tuft" class="hair-shape" d="M145 117 C132 95 145 81 160 91 C163 72 185 72 188 92 C203 78 219 93 208 116 C190 108 166 108 145 117 Z"/>
                 <g id="hair-curls">
@@ -298,6 +315,8 @@
                 </g>
               </g>
               <path class="body-shine" d="M124 170 Q131 143 154 137" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+              </g>
+              <ellipse class="belly" cx="180" cy="274" rx="34" ry="21"/>
             </svg>
           </div>
           <div class="creature-caption">
