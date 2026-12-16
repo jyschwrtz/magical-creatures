@@ -275,9 +275,9 @@ document.querySelector("#save-creature").addEventListener("click", () => {
   }
 
   collection.unshift({
+    ...creature,
     id: crypto.randomUUID(),
     name,
-    ...creature,
   });
 
   if (!saveCollection()) {
@@ -286,6 +286,8 @@ document.querySelector("#save-creature").addEventListener("click", () => {
   }
 
   renderCollection();
+  nameInput.value = "";
+  updatePreview();
   message.textContent = `${name} has been saved to your collection!`;
 });
 
