@@ -154,6 +154,17 @@
           </fieldset>
 
           <fieldset class="choice-group">
+            <legend>Clothes</legend>
+            <div class="choice-row">
+              <button class="choice-button" type="button" data-choice="clothes" data-value="none" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">✨</span><span>None</span></button>
+              <button class="choice-button" type="button" data-choice="clothes" data-value="shirt" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">👕</span><span>T-shirt</span></button>
+              <button class="choice-button" type="button" data-choice="clothes" data-value="robe" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🧙</span><span>Wizard robe</span></button>
+              <button class="choice-button" type="button" data-choice="clothes" data-value="tutu" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🩰</span><span>Tutu</span></button>
+              <button class="choice-button" type="button" data-choice="clothes" data-value="banana" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🍌</span><span>Banana suit</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
             <legend>Arms</legend>
             <div class="choice-row choice-row-small">
               <button class="choice-button" type="button" data-choice="arms" data-value="two" aria-pressed="true"><span>Two</span></button>
@@ -314,7 +325,7 @@
                   <path class="creature-foot" d="M126 327 Q119 327 115 334 M160 327 Q153 327 149 334 M200 327 Q207 327 211 334 M234 327 Q241 327 245 334"/>
                 </g>
               </g>
-              <path class="creature-torso" d="M151 209 C142 224 128 231 124 250 C116 278 123 299 143 309 C163 320 197 320 217 309 C237 299 244 278 236 250 C232 231 218 224 209 209 C193 218 167 218 151 209 Z"/>
+              <path id="torso-shape" class="creature-torso" d="M150 209 C140 222 127 230 120 249 C110 276 117 301 139 313 C161 326 199 326 221 313 C243 301 250 276 240 249 C233 230 220 222 210 209 C193 218 167 218 150 209 Z"/>
               <g id="pattern-art" class="pattern-art pattern-none" aria-hidden="true">
                 <g id="pattern-spots">
                   <circle class="body-marking" cx="132" cy="279" r="6"/>
@@ -446,6 +457,30 @@
               </g>
               </g>
               <ellipse class="belly" cx="180" cy="274" rx="34" ry="21"/>
+              <g id="clothes-fit" transform="translate(0 0)">
+              <g id="clothes-art" class="clothes-art clothes-none" aria-hidden="true">
+                <g id="clothes-shirt">
+                  <path class="shirt" d="M143 246 Q160 256 180 254 Q200 256 217 246 L251 267 L233 286 L228 316 Q180 330 132 316 L127 286 L109 267 Z"/>
+                  <path class="shirt-collar" d="M163 250 Q180 264 197 250"/>
+                </g>
+                <g id="clothes-robe">
+                  <path class="wizard-robe" d="M143 246 L161 257 L180 249 L199 257 L217 246 L253 314 L107 314 Z"/>
+                  <path class="robe-trim" d="M161 257 L180 270 L199 257 M180 270 L180 311"/>
+                  <path class="robe-star" d="M147 280 L150 286 L157 287 L152 291 L153 298 L147 294 L141 298 L142 291 L137 287 L144 286 Z"/>
+                  <path class="robe-star" d="M212 279 L215 285 L222 286 L217 290 L218 297 L212 293 L206 297 L207 290 L202 286 L209 285 Z"/>
+                </g>
+                <g id="clothes-tutu">
+                  <path class="tutu" d="M137 266 Q180 280 223 266 L252 281 Q242 291 251 299 Q241 307 250 316 L110 316 Q119 307 109 299 Q118 291 108 281 Z"/>
+                  <path class="tutu-layer" d="M114 292 Q132 283 151 294 Q164 283 177 294 Q190 283 203 294 Q222 283 246 292"/>
+                  <path class="tutu-waist" d="M140 273 Q180 285 220 273"/>
+                </g>
+                <g id="clothes-banana">
+                  <path class="banana-suit" d="M150 245 Q180 258 210 245 C235 260 247 285 232 304 Q218 319 200 308 Q180 329 160 308 Q142 319 128 304 C113 285 125 260 150 245 Z"/>
+                  <path class="banana-seam" d="M180 260 Q171 281 180 307 M153 258 Q160 276 158 295 M207 258 Q200 276 202 295"/>
+                  <path class="banana-tip" d="M137 300 Q122 311 119 325 Q136 328 151 312 Z M223 300 Q238 311 241 325 Q224 328 209 312 Z"/>
+                </g>
+              </g>
+              </g>
             </svg>
           </div>
           <div class="creature-caption">

@@ -12,6 +12,7 @@ const defaultCreature = {
   magic: "sparkle",
   horns: "double",
   accessory: "none",
+  clothes: "none",
   legs: "two",
   arms: "two",
   tail: "star",
@@ -31,6 +32,18 @@ const shapePaths = {
   puff: "M180 103 C197 103 209 113 215 127 C239 116 260 132 259 155 C281 167 280 195 264 209 C276 235 260 258 238 259 C230 287 203 295 182 282 C163 302 135 293 129 272 C103 275 88 254 98 232 C77 214 82 187 101 174 C94 149 111 129 135 133 C144 111 161 101 180 103 Z",
 };
 
+const torsoPaths = {
+  round: "M150 209 C140 222 127 230 120 249 C110 276 117 301 139 313 C161 326 199 326 221 313 C243 301 250 276 240 249 C233 230 220 222 210 209 C193 218 167 218 150 209 Z",
+  tall: "M158 208 C150 221 143 234 141 251 C136 278 138 302 143 319 C166 327 194 327 217 319 C222 302 224 278 219 251 C217 234 210 221 202 208 C188 217 172 217 158 208 Z",
+  puff: "M150 209 C135 216 129 228 121 239 C106 242 103 261 113 270 C104 285 112 302 128 304 C132 320 151 326 166 319 C177 330 198 328 205 318 C223 324 240 314 239 300 C255 291 252 273 242 265 C251 248 240 231 225 231 C219 217 202 214 190 222 C178 213 163 212 150 209 Z",
+};
+
+const clothesTransforms = {
+  round: "translate(0 0)",
+  tall: "translate(180 0) scale(.68 1) translate(-180 0)",
+  puff: "translate(180 0) scale(1.08 1) translate(-180 0)",
+};
+
 const wingPaths = {
   butterfly: {
     left: "M119 196 C71 142 47 164 62 205 C71 229 99 233 123 217 C96 251 114 275 137 253 C153 237 147 214 135 202 Z",
@@ -43,12 +56,15 @@ const wingPaths = {
 };
 
 const bodyPath = document.querySelector("#body-shape");
+const torsoPath = document.querySelector("#torso-shape");
 const legsGroup = document.querySelector("#legs-art");
 const armsGroup = document.querySelector("#arms-art");
 const wingGroup = document.querySelector("#wings-art");
 const eyesArt = document.querySelector("#eyes-art");
 const patternGroup = document.querySelector("#pattern-art");
 const accessoryGroup = document.querySelector("#accessory-art");
+const clothesGroup = document.querySelector("#clothes-art");
+const clothesFitGroup = document.querySelector("#clothes-fit");
 const earsGroup = document.querySelector("#ears-art");
 const magicGroup = document.querySelector("#magic-art");
 const hornsGroup = document.querySelector("#horns-art");
@@ -69,6 +85,8 @@ const randomizeButton = document.querySelector("#randomize-creature");
 
 function updatePreview() {
   bodyPath.setAttribute("d", shapePaths[creature.shape]);
+  torsoPath.setAttribute("d", torsoPaths[creature.shape]);
+  clothesFitGroup.setAttribute("transform", clothesTransforms[creature.shape]);
   setVariantClass(bodyPath, "body", creature.shape);
   setVariantClass(legsGroup, "legs", creature.legs);
   setVariantClass(armsGroup, "arms", creature.arms);
@@ -76,6 +94,7 @@ function updatePreview() {
   setVariantClass(tailGroup, "tails", creature.tailCount);
   setVariantClass(patternGroup, "pattern", creature.pattern);
   setVariantClass(accessoryGroup, "accessory", creature.accessory);
+  setVariantClass(clothesGroup, "clothes", creature.clothes);
   document.documentElement.style.setProperty("--creature-color", creature.color);
   document.documentElement.style.setProperty("--hair-color", creature.hairColor);
   setVariantClass(wingGroup, "wings", creature.wings);
@@ -124,7 +143,14 @@ function updatePreview() {
     crown: "wearing a crown",
     glasses: "wearing glasses",
   }[creature.accessory];
-  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${legDescription}, ${armDescription}, ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${eyeCountDescription}, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailCountDescription}, ${hairDescription}, ${patternDescription}, ${accessoryDescription}, and ${mouthDescription}.`;
+  const clothesDescription = {
+    none: "no clothes",
+    shirt: "wearing a T-shirt",
+    robe: "wearing a wizard robe",
+    tutu: "wearing a tutu",
+    banana: "wearing a banana suit",
+  }[creature.clothes];
+  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${legDescription}, ${armDescription}, ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${eyeCountDescription}, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailCountDescription}, ${hairDescription}, ${patternDescription}, ${accessoryDescription}, ${clothesDescription}, and ${mouthDescription}.`;
 }
 
 function setVariantClass(element, prefix, value) {
@@ -178,6 +204,7 @@ function loadCollection() {
       (item.magic === undefined || ["sparkle", "fire", "water"].includes(item.magic)) &&
       (item.horns === undefined || ["none", "single", "double"].includes(item.horns)) &&
       (item.accessory === undefined || ["none", "crown", "glasses"].includes(item.accessory)) &&
+      (item.clothes === undefined || ["none", "shirt", "robe", "tutu", "banana"].includes(item.clothes)) &&
       (item.legs === undefined || ["two", "four"].includes(item.legs)) &&
       (item.arms === undefined || ["two", "four"].includes(item.arms)) &&
       (item.eyeCount === undefined || ["two", "four"].includes(item.eyeCount)) &&
@@ -278,6 +305,7 @@ function loadCreature(savedCreature) {
   updateChoices("magic", creature.magic);
   updateChoices("horns", creature.horns);
   updateChoices("accessory", creature.accessory);
+  updateChoices("clothes", creature.clothes);
   updateChoices("legs", creature.legs);
   updateChoices("arms", creature.arms);
   updateChoices("eyeCount", creature.eyeCount);

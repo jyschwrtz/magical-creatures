@@ -533,6 +533,10 @@ h1 {
 #pattern-stars,
 #accessory-crown,
 #accessory-glasses,
+#clothes-shirt,
+#clothes-robe,
+#clothes-tutu,
+#clothes-banana,
 #mouth-smile,
 #mouth-fangs,
 #mouth-tongue,
@@ -553,6 +557,10 @@ h1 {
 .pattern-stars #pattern-stars,
 .accessory-crown #accessory-crown,
 .accessory-glasses #accessory-glasses,
+.clothes-shirt #clothes-shirt,
+.clothes-robe #clothes-robe,
+.clothes-tutu #clothes-tutu,
+.clothes-banana #clothes-banana,
 .hair-tuft #hair-tuft,
 .hair-curls #hair-curls,
 .hair-mohawk #hair-mohawk,
@@ -598,6 +606,78 @@ h1 {
   fill: #ffe39a;
   stroke: #594279;
   stroke-width: 1.5;
+}
+
+.shirt {
+  fill: #71a9f7;
+  stroke: #594279;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.shirt-collar {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.wizard-robe {
+  fill: #594279;
+  stroke: #382c50;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.robe-trim {
+  fill: none;
+  stroke: #ffcf65;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.robe-star {
+  fill: #ffcf65;
+}
+
+.tutu {
+  fill: #f39aba;
+  stroke: #594279;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.tutu-layer {
+  fill: none;
+  stroke: #fff4f8;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.tutu-waist {
+  fill: none;
+  stroke: #ffe39a;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.banana-suit {
+  fill: #ffcf3f;
+  stroke: #594279;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.banana-seam {
+  fill: none;
+  stroke: #e6a921;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.banana-tip {
+  fill: #594279;
 }
 
 .ear-inner {
