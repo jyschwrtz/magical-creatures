@@ -4,17 +4,20 @@ const defaultCreature = {
   shape: "round",
   color: "#9c7af2",
   colorName: "Lavender",
+  pattern: "none",
   wings: "butterfly",
   eyes: "bright",
+  eyeCount: "two",
   ears: "pointy",
   magic: "sparkle",
   horns: "double",
+  accessory: "none",
   legs: "two",
   arms: "two",
-  eyeCount: "two",
   tail: "star",
   tailCount: "one",
   hair: "tuft",
+  hairLength: "short",
   hairColor: "#594279",
   hairColorName: "Plum",
   mouth: "smile",
@@ -44,6 +47,8 @@ const legsGroup = document.querySelector("#legs-art");
 const armsGroup = document.querySelector("#arms-art");
 const wingGroup = document.querySelector("#wings-art");
 const eyesArt = document.querySelector("#eyes-art");
+const patternGroup = document.querySelector("#pattern-art");
+const accessoryGroup = document.querySelector("#accessory-art");
 const earsGroup = document.querySelector("#ears-art");
 const magicGroup = document.querySelector("#magic-art");
 const hornsGroup = document.querySelector("#horns-art");
@@ -60,6 +65,7 @@ const creatureDescription = document.querySelector("#creature-description");
 const collectionElement = document.querySelector("#creature-collection");
 const collectionCount = document.querySelector("#collection-count");
 const message = document.querySelector("#creator-message");
+const randomizeButton = document.querySelector("#randomize-creature");
 
 function updatePreview() {
   bodyPath.setAttribute("d", shapePaths[creature.shape]);
@@ -68,6 +74,8 @@ function updatePreview() {
   setVariantClass(armsGroup, "arms", creature.arms);
   setVariantClass(eyesArt, "eye-count", creature.eyeCount);
   setVariantClass(tailGroup, "tails", creature.tailCount);
+  setVariantClass(patternGroup, "pattern", creature.pattern);
+  setVariantClass(accessoryGroup, "accessory", creature.accessory);
   document.documentElement.style.setProperty("--creature-color", creature.color);
   document.documentElement.style.setProperty("--hair-color", creature.hairColor);
   setVariantClass(wingGroup, "wings", creature.wings);
@@ -76,6 +84,7 @@ function updatePreview() {
   setVariantClass(hornsGroup, "horns", creature.horns);
   setVariantClass(tailGroup, "tail", creature.tail);
   setVariantClass(hairGroup, "hair", creature.hair);
+  setVariantClass(hairGroup, "hair-length", creature.hairLength);
   setVariantClass(mouthGroup, "mouth", creature.mouth);
 
   if (creature.wings !== "none") {
@@ -104,8 +113,18 @@ function updatePreview() {
   const tailCountDescription = creature.tail === "none" ? "no tail" : `${creature.tailCount === "two" ? "two" : "one"} ${creature.tail} tail${creature.tailCount === "two" ? "s" : ""}`;
   previewName.textContent = name;
   creatureTitle.textContent = name;
-  const hairDescription = creature.hair === "none" ? "no hair" : `${creature.hair} ${creature.hairColorName.toLowerCase()} hair`;
-  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${legDescription}, ${armDescription}, ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${eyeCountDescription}, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailCountDescription}, ${hairDescription}, and ${mouthDescription}.`;
+  const hairDescription = creature.hair === "none" ? "no hair" : `${creature.hairLength} ${creature.hair} ${creature.hairColorName.toLowerCase()} hair`;
+  const patternDescription = {
+    none: "no pattern",
+    spots: "spots",
+    stars: "star markings",
+  }[creature.pattern];
+  const accessoryDescription = {
+    none: "no accessory",
+    crown: "wearing a crown",
+    glasses: "wearing glasses",
+  }[creature.accessory];
+  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${legDescription}, ${armDescription}, ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${eyeCountDescription}, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailCountDescription}, ${hairDescription}, ${patternDescription}, ${accessoryDescription}, and ${mouthDescription}.`;
 }
 
 function setVariantClass(element, prefix, value) {
@@ -119,6 +138,22 @@ function updateChoices(choice, value) {
   document.querySelectorAll(`[data-choice="${choice}"]`).forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.value === value));
   });
+}
+
+function applyChoice(button) {
+  const { choice, value } = button.dataset;
+
+  if (choice === "color") {
+    creature.color = value;
+    creature.colorName = button.dataset.colorName;
+  } else if (choice === "hairColor") {
+    creature.hairColor = value;
+    creature.hairColorName = button.dataset.colorName;
+  } else {
+    creature[choice] = value;
+  }
+
+  updateChoices(choice, value);
 }
 
 function loadCollection() {
@@ -136,17 +171,20 @@ function loadCollection() {
       Object.hasOwn(shapePaths, item.shape) &&
       typeof item.color === "string" &&
       typeof item.colorName === "string" &&
+      (item.pattern === undefined || ["none", "spots", "stars"].includes(item.pattern)) &&
       ["none", "butterfly", "dragon"].includes(item.wings) &&
       ["bright", "sleepy", "closed"].includes(item.eyes) &&
       (item.ears === undefined || ["pointy", "round", "floppy"].includes(item.ears)) &&
       (item.magic === undefined || ["sparkle", "fire", "water"].includes(item.magic)) &&
       (item.horns === undefined || ["none", "single", "double"].includes(item.horns)) &&
+      (item.accessory === undefined || ["none", "crown", "glasses"].includes(item.accessory)) &&
       (item.legs === undefined || ["two", "four"].includes(item.legs)) &&
       (item.arms === undefined || ["two", "four"].includes(item.arms)) &&
       (item.eyeCount === undefined || ["two", "four"].includes(item.eyeCount)) &&
       (item.tail === undefined || ["none", "star", "fluffy"].includes(item.tail)) &&
       (item.tailCount === undefined || ["one", "two"].includes(item.tailCount)) &&
-      (item.hair === undefined || ["none", "tuft", "curls", "mohawk"].includes(item.hair)) &&
+      (item.hair === undefined || ["none", "tuft", "curls", "mohawk", "short", "long"].includes(item.hair)) &&
+      (item.hairLength === undefined || ["short", "long"].includes(item.hairLength)) &&
       (item.hairColor === undefined || /^#[0-9a-f]{6}$/i.test(item.hairColor)) &&
       (item.hairColorName === undefined || typeof item.hairColorName === "string") &&
       (item.mouth === undefined || ["smile", "fangs", "tongue"].includes(item.mouth))
@@ -233,17 +271,20 @@ function loadCreature(savedCreature) {
   nameInput.value = savedCreature.name;
   updateChoices("shape", creature.shape);
   updateChoices("color", creature.color);
+  updateChoices("pattern", creature.pattern);
   updateChoices("wings", creature.wings);
   updateChoices("eyes", creature.eyes);
   updateChoices("ears", creature.ears);
   updateChoices("magic", creature.magic);
   updateChoices("horns", creature.horns);
+  updateChoices("accessory", creature.accessory);
   updateChoices("legs", creature.legs);
   updateChoices("arms", creature.arms);
   updateChoices("eyeCount", creature.eyeCount);
   updateChoices("tail", creature.tail);
   updateChoices("tailCount", creature.tailCount);
   updateChoices("hair", creature.hair);
+  updateChoices("hairLength", creature.hairLength);
   updateChoices("hairColor", creature.hairColor);
   updateChoices("mouth", creature.mouth);
   updatePreview();
@@ -263,22 +304,27 @@ function removeCreature(id) {
 
 document.querySelectorAll("[data-choice]").forEach((button) => {
   button.addEventListener("click", () => {
-    const { choice, value } = button.dataset;
-
-    if (choice === "color") {
-      creature.color = value;
-      creature.colorName = button.dataset.colorName;
-    } else if (choice === "hairColor") {
-      creature.hairColor = value;
-      creature.hairColorName = button.dataset.colorName;
-    } else {
-      creature[choice] = value;
-    }
-
-    updateChoices(choice, value);
+    applyChoice(button);
     updatePreview();
     message.textContent = "";
   });
+});
+
+randomizeButton.addEventListener("click", () => {
+  const choices = new Map();
+  document.querySelectorAll("[data-choice]").forEach((button) => {
+    const choiceButtons = choices.get(button.dataset.choice) || [];
+    choiceButtons.push(button);
+    choices.set(button.dataset.choice, choiceButtons);
+  });
+
+  choices.forEach((choiceButtons) => {
+    const randomButton = choiceButtons[Math.floor(Math.random() * choiceButtons.length)];
+    applyChoice(randomButton);
+  });
+
+  updatePreview();
+  message.textContent = "Your creature got a magical makeover!";
 });
 
 nameInput.addEventListener("input", () => {

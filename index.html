@@ -33,6 +33,7 @@
               <p>There are no wrong choices!</p>
             </div>
           </div>
+          <button id="randomize-creature" class="randomize-button" type="button"><span aria-hidden="true">🎲</span> Randomize</button>
 
           <fieldset class="choice-group">
             <legend>Body shape</legend>
@@ -60,6 +61,15 @@
               <button class="color-choice" type="button" data-choice="color" data-value="#65c8b3" data-color-name="Mint" aria-label="Mint" aria-pressed="false"><span style="--swatch: #65c8b3"></span></button>
               <button class="color-choice" type="button" data-choice="color" data-value="#ffc45c" data-color-name="Sunshine" aria-label="Sunshine" aria-pressed="false"><span style="--swatch: #ffc45c"></span></button>
               <button class="color-choice" type="button" data-choice="color" data-value="#71a9f7" data-color-name="Sky blue" aria-label="Sky blue" aria-pressed="false"><span style="--swatch: #71a9f7"></span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Body pattern</legend>
+            <div class="choice-row">
+              <button class="choice-button" type="button" data-choice="pattern" data-value="none" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">⚪</span><span>Plain</span></button>
+              <button class="choice-button" type="button" data-choice="pattern" data-value="spots" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🔵</span><span>Spots</span></button>
+              <button class="choice-button" type="button" data-choice="pattern" data-value="stars" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">⭐</span><span>Stars</span></button>
             </div>
           </fieldset>
 
@@ -135,6 +145,15 @@
           </fieldset>
 
           <fieldset class="choice-group">
+            <legend>Accessory</legend>
+            <div class="choice-row">
+              <button class="choice-button" type="button" data-choice="accessory" data-value="none" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">✨</span><span>None</span></button>
+              <button class="choice-button" type="button" data-choice="accessory" data-value="crown" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">👑</span><span>Crown</span></button>
+              <button class="choice-button" type="button" data-choice="accessory" data-value="glasses" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🤓</span><span>Glasses</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
             <legend>Arms</legend>
             <div class="choice-row choice-row-small">
               <button class="choice-button" type="button" data-choice="arms" data-value="two" aria-pressed="true"><span>Two</span></button>
@@ -174,6 +193,14 @@
               <button class="choice-button" type="button" data-choice="hair" data-value="tuft" aria-pressed="true"><span class="choice-emoji" aria-hidden="true">💇</span><span>Tuft</span></button>
               <button class="choice-button" type="button" data-choice="hair" data-value="curls" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🦱</span><span>Curls</span></button>
               <button class="choice-button" type="button" data-choice="hair" data-value="mohawk" aria-pressed="false"><span class="choice-emoji" aria-hidden="true">🦔</span><span>Mohawk</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-group">
+            <legend>Hair length</legend>
+            <div class="choice-row choice-row-small">
+              <button class="choice-button" type="button" data-choice="hairLength" data-value="short" aria-pressed="true"><span>Short</span></button>
+              <button class="choice-button" type="button" data-choice="hairLength" data-value="long" aria-pressed="false"><span>Long</span></button>
             </div>
           </fieldset>
 
@@ -288,6 +315,18 @@
                 </g>
               </g>
               <path class="creature-torso" d="M151 209 C142 224 128 231 124 250 C116 278 123 299 143 309 C163 320 197 320 217 309 C237 299 244 278 236 250 C232 231 218 224 209 209 C193 218 167 218 151 209 Z"/>
+              <g id="pattern-art" class="pattern-art pattern-none" aria-hidden="true">
+                <g id="pattern-spots">
+                  <circle class="body-marking" cx="132" cy="279" r="6"/>
+                  <circle class="body-marking" cx="226" cy="279" r="6"/>
+                  <circle class="body-marking" cx="145" cy="301" r="4"/>
+                  <circle class="body-marking" cx="213" cy="301" r="4"/>
+                </g>
+                <g id="pattern-stars">
+                  <path class="body-star" d="M132 273 L136 281 L144 284 L136 287 L132 295 L129 287 L121 284 L129 281 Z"/>
+                  <path class="body-star" d="M228 273 L232 281 L240 284 L232 287 L228 295 L225 287 L217 284 L225 281 Z"/>
+                </g>
+              </g>
               <g id="head-art" transform="translate(25 -5) scale(.86)">
               <g id="ears-art" class="ears ears-pointy" aria-hidden="true">
                 <g class="ear-set ear-pointy">
@@ -319,6 +358,10 @@
                   <circle class="hair-shape" cx="205" cy="107" r="12"/>
                 </g>
                 <path id="hair-mohawk" class="hair-shape" d="M166 113 C151 95 158 76 171 61 C169 83 180 82 179 56 C194 75 200 94 188 113 Z"/>
+                <g id="hair-length-long">
+                  <path class="hair-shape" d="M143 111 C130 133 132 172 134 207 L129 246 Q139 258 151 246 L154 121 Z"/>
+                  <path class="hair-shape" d="M217 111 C230 133 228 172 226 207 L231 246 Q221 258 209 246 L206 121 Z"/>
+                </g>
               </g>
               <g id="horns-art" class="horns horns-double" aria-hidden="true">
                 <g class="horn-single">
@@ -390,6 +433,17 @@
                 </g>
               </g>
               <path class="body-shine" d="M124 170 Q131 143 154 137" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+              <g id="accessory-art" class="accessory-art accessory-none" aria-hidden="true">
+                <g id="accessory-crown">
+                  <path class="crown" d="M142 104 L149 77 L168 94 L180 62 L192 94 L211 77 L218 104 Z"/>
+                  <path class="crown-band" d="M144 104 L216 104 L216 112 L144 112 Z"/>
+                </g>
+                <g id="accessory-glasses">
+                  <path class="glasses-frame" d="M126 176 Q126 170 132 170 H166 Q172 170 172 176 V195 Q172 201 166 201 H132 Q126 201 126 195 Z"/>
+                  <path class="glasses-frame" d="M188 176 Q188 170 194 170 H228 Q234 170 234 176 V195 Q234 201 228 201 H194 Q188 201 188 195 Z"/>
+                  <path class="glasses-frame" d="M172 181 Q180 176 188 181"/>
+                </g>
+              </g>
               </g>
               <ellipse class="belly" cx="180" cy="274" rx="34" ry="21"/>
             </svg>

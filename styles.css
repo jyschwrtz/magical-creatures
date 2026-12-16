@@ -11,6 +11,27 @@
   --creature-color: #9c7af2;
 }
 
+.randomize-button {
+  min-height: 40px;
+  margin-top: 17px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1.5px solid #e4d8f4;
+  border-radius: 12px;
+  background: #f7f2ff;
+  color: #6845b8;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.randomize-button:hover {
+  transform: translateY(-1px);
+  background: #eee7ff;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -265,6 +286,7 @@ h1 {
 
 .color-choice:focus-visible,
 .choice-button:focus-visible,
+.randomize-button:focus-visible,
 .save-button:focus-visible,
 .collection-action:focus-visible,
 .name-field input:focus-visible {
@@ -483,7 +505,8 @@ h1 {
 }
 
 .eye-count-four .main-eyes {
-  transform: translate(180px, 0) scale(.8 1) translate(-180px, 0);
+  transform: scaleX(.8);
+  transform-origin: 180px 190px;
 }
 
 .belly {
@@ -505,6 +528,11 @@ h1 {
 #hair-tuft,
 #hair-curls,
 #hair-mohawk,
+#hair-length-long,
+#pattern-spots,
+#pattern-stars,
+#accessory-crown,
+#accessory-glasses,
 #mouth-smile,
 #mouth-fangs,
 #mouth-tongue,
@@ -521,15 +549,55 @@ h1 {
 .magic-water #magic-water,
 .tail-star #tail-star,
 .tail-fluffy #tail-fluffy,
+.pattern-spots #pattern-spots,
+.pattern-stars #pattern-stars,
+.accessory-crown #accessory-crown,
+.accessory-glasses #accessory-glasses,
 .hair-tuft #hair-tuft,
 .hair-curls #hair-curls,
 .hair-mohawk #hair-mohawk,
+.hair-length-long #hair-length-long,
 .mouth-smile #mouth-smile,
 .mouth-fangs #mouth-fangs,
 .mouth-tongue #mouth-tongue,
 .horns-single .horn-single,
 .horns-double .horn-double {
   display: inline;
+}
+
+.hair-none #hair-length-long {
+  display: none;
+}
+
+.crown {
+  fill: #ffcf65;
+  stroke: #594279;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.crown-band {
+  fill: #f39aba;
+  stroke: #594279;
+  stroke-width: 3;
+}
+
+.glasses-frame {
+  fill: none;
+  stroke: #594279;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.body-marking {
+  fill: #fff;
+  opacity: .7;
+}
+
+.body-star {
+  fill: #ffe39a;
+  stroke: #594279;
+  stroke-width: 1.5;
 }
 
 .ear-inner {

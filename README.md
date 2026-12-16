@@ -4,7 +4,7 @@ A tiny, browser-only creature creator made with HTML, CSS, and vanilla JavaScrip
 
 ## Try it
 
-Open `index.html` in a browser. Choose a body shape and color, then mix and match legs, arms, wings, eyes, ears, magical type, horns, tails, hair, and mouth. Creatures have a torso, can have two or four legs and arms, two or four eyes, and one or two tails. Hair can be turned off, and eyes can be sleepy or closed. The preview stays in view while you scroll through the settings on a desktop. Click a saved creature's card to load it, or select **Remove** to delete it. Type a name and select **Save my creature**. Saved creatures stay in that browser using `localStorage`, so they are not shared across browsers or devices.
+Open `index.html` in a browser. Choose a body shape and color, then mix and match legs, arms, wings, eyes, ears, magical type, horns, tails, hair, body patterns, accessories, and mouth. Creatures have a torso, can have two or four legs and arms, two or four eyes, and one or two tails. Choose short or long hair, add spots or stars, or try a crown or glasses. Use **Randomize** near the top of the settings to create a surprise combination. The preview stays in view while you scroll through the settings on a desktop. Click a saved creature's card to load it, or select **Remove** to delete it. Type a name and select **Save my creature**. Saved creatures stay in that browser using `localStorage`, so they are not shared across browsers or devices.
 
 ## How it works
 
