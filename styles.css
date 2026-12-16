@@ -120,7 +120,7 @@ h1 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(340px, .92fr);
   gap: 20px;
-  align-items: stretch;
+  align-items: start;
 }
 
 .panel {
@@ -329,6 +329,8 @@ h1 {
 }
 
 .preview {
+  position: sticky;
+  top: 16px;
   min-height: 595px;
   padding: 25px 26px 20px;
   display: flex;
@@ -389,6 +391,18 @@ h1 {
   stroke-width: 5;
   stroke-linejoin: round;
   transition: d .25s ease, fill .2s ease;
+}
+
+#legs-art {
+  display: none;
+}
+
+.creature-leg,
+.creature-foot {
+  fill: none;
+  stroke: #594279;
+  stroke-width: 13;
+  stroke-linecap: round;
 }
 
 .belly {
@@ -550,6 +564,10 @@ h1 {
   display: none;
 }
 
+.eyes-closed {
+  display: none;
+}
+
 .cheek {
   fill: #ff9aab;
   opacity: .8;
@@ -687,6 +705,26 @@ h1 {
   background: #fffdfd;
 }
 
+.creature-card-open {
+  min-width: 0;
+  min-height: 44px;
+  flex: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.creature-card-open:focus-visible {
+  outline: 3px solid #c6b0f4;
+  outline-offset: 3px;
+  border-radius: 9px;
+}
+
 .creature-card + .creature-card {
   margin-top: 9px;
 }
@@ -787,6 +825,7 @@ footer span {
   }
 
   .preview {
+    position: static;
     min-height: 0;
     padding: 22px 20px 19px;
   }

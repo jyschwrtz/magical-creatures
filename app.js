@@ -20,7 +20,7 @@ const creature = { ...defaultCreature };
 
 const shapePaths = {
   round: "M180 105 C245 105 273 151 267 216 C261 278 222 302 180 302 C138 302 99 278 93 216 C87 151 115 105 180 105 Z",
-  tall: "M180 83 C236 83 255 137 250 210 C246 274 219 306 180 306 C141 306 114 274 110 210 C105 137 124 83 180 83 Z",
+  tall: "M180 75 C229 75 250 121 247 214 C244 288 220 315 180 315 C140 315 116 288 113 214 C110 121 131 75 180 75 Z",
   puff: "M180 103 C197 103 209 113 215 127 C239 116 260 132 259 155 C281 167 280 195 264 209 C276 235 260 258 238 259 C230 287 203 295 182 282 C163 302 135 293 129 272 C103 275 88 254 98 232 C77 214 82 187 101 174 C94 149 111 129 135 133 C144 111 161 101 180 103 Z",
 };
 
@@ -36,6 +36,7 @@ const wingPaths = {
 };
 
 const bodyPath = document.querySelector("#body-shape");
+const legsGroup = document.querySelector("#legs-art");
 const wingGroup = document.querySelector("#wings-art");
 const earsGroup = document.querySelector("#ears-art");
 const magicGroup = document.querySelector("#magic-art");
@@ -45,6 +46,7 @@ const hairGroup = document.querySelector("#hair-art");
 const mouthGroup = document.querySelector("#mouth-art");
 const brightEyes = document.querySelector("#bright-eyes");
 const sleepyEyes = document.querySelector("#sleepy-eyes");
+const closedEyes = document.querySelector("#closed-eyes");
 const nameInput = document.querySelector("#creature-name");
 const previewName = document.querySelector("#preview-name");
 const creatureTitle = document.querySelector("#creature-title");
@@ -55,6 +57,8 @@ const message = document.querySelector("#creator-message");
 
 function updatePreview() {
   bodyPath.setAttribute("d", shapePaths[creature.shape]);
+  setVariantClass(bodyPath, "body", creature.shape);
+  legsGroup.style.display = creature.shape === "tall" ? "inline" : "none";
   document.documentElement.style.setProperty("--creature-color", creature.color);
   document.documentElement.style.setProperty("--hair-color", creature.hairColor);
   setVariantClass(wingGroup, "wings", creature.wings);
@@ -70,8 +74,9 @@ function updatePreview() {
     document.querySelector(".wing-right").setAttribute("d", wingPaths[creature.wings].right);
   }
 
-  brightEyes.style.display = creature.eyes === "bright" ? "" : "none";
-  sleepyEyes.style.display = creature.eyes === "sleepy" ? "" : "none";
+  brightEyes.style.display = creature.eyes === "bright" ? "inline" : "none";
+  sleepyEyes.style.display = creature.eyes === "sleepy" ? "inline" : "none";
+  closedEyes.style.display = creature.eyes === "closed" ? "inline" : "none";
 
   const name = nameInput.value.trim() || "Your new friend";
   const hornDescription = {
@@ -87,7 +92,8 @@ function updatePreview() {
   const tailDescription = creature.tail === "none" ? "no tail" : `a ${creature.tail} tail`;
   previewName.textContent = name;
   creatureTitle.textContent = name;
-  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${creature.eyes} eyes, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailDescription}, ${creature.hair} ${creature.hairColorName.toLowerCase()} hair, and ${mouthDescription}.`;
+  const hairDescription = creature.hair === "none" ? "no hair" : `${creature.hair} ${creature.hairColorName.toLowerCase()} hair`;
+  creatureDescription.textContent = `${creature.shape} ${creature.colorName.toLowerCase()} creature with ${creature.wings === "none" ? "no wings" : `${creature.wings} wings`}, ${creature.eyes} eyes, ${creature.ears} ears, ${creature.magic} magic, ${hornDescription}, ${tailDescription}, ${hairDescription}, and ${mouthDescription}.`;
 }
 
 function setVariantClass(element, prefix, value) {
@@ -119,12 +125,12 @@ function loadCollection() {
       typeof item.color === "string" &&
       typeof item.colorName === "string" &&
       ["none", "butterfly", "dragon"].includes(item.wings) &&
-      ["bright", "sleepy"].includes(item.eyes) &&
+      ["bright", "sleepy", "closed"].includes(item.eyes) &&
       (item.ears === undefined || ["pointy", "round", "floppy"].includes(item.ears)) &&
       (item.magic === undefined || ["sparkle", "fire", "water"].includes(item.magic)) &&
       (item.horns === undefined || ["none", "single", "double"].includes(item.horns)) &&
       (item.tail === undefined || ["none", "star", "fluffy"].includes(item.tail)) &&
-      (item.hair === undefined || ["tuft", "curls", "mohawk"].includes(item.hair)) &&
+      (item.hair === undefined || ["none", "tuft", "curls", "mohawk"].includes(item.hair)) &&
       (item.hairColor === undefined || /^#[0-9a-f]{6}$/i.test(item.hairColor)) &&
       (item.hairColorName === undefined || typeof item.hairColorName === "string") &&
       (item.mouth === undefined || ["smile", "fangs", "tongue"].includes(item.mouth))
@@ -179,15 +185,9 @@ function renderCollection() {
 
     const summary = document.createElement("span");
     summary.className = "creature-card-details";
-    summary.textContent = `${capitalize(savedCreature.shape)} · ${savedCreature.colorName} · ${capitalize(savedCreature.magic)} magic · ${savedCreature.hairColorName} hair`;
+    const hairSummary = savedCreature.hair === "none" ? "No hair" : `${savedCreature.hairColorName} hair`;
+    summary.textContent = `${capitalize(savedCreature.shape)} · ${savedCreature.colorName} · ${capitalize(savedCreature.magic)} magic · ${hairSummary}`;
     details.append(name, summary);
-
-    const loadButton = document.createElement("button");
-    loadButton.className = "collection-action";
-    loadButton.type = "button";
-    loadButton.textContent = "Edit";
-    loadButton.setAttribute("aria-label", `Edit ${savedCreature.name}`);
-    loadButton.addEventListener("click", () => loadCreature(savedCreature));
 
     const deleteButton = document.createElement("button");
     deleteButton.className = "collection-action collection-delete";
@@ -196,7 +196,14 @@ function renderCollection() {
     deleteButton.setAttribute("aria-label", `Remove ${savedCreature.name}`);
     deleteButton.addEventListener("click", () => removeCreature(savedCreature.id));
 
-    card.append(avatar, details, loadButton, deleteButton);
+    const openButton = document.createElement("button");
+    openButton.className = "creature-card-open";
+    openButton.type = "button";
+    openButton.setAttribute("aria-label", `Open ${savedCreature.name}`);
+    openButton.addEventListener("click", () => loadCreature(savedCreature));
+    openButton.append(avatar, details);
+
+    card.append(openButton, deleteButton);
     collectionElement.append(card);
   });
 }
